@@ -47,7 +47,7 @@ const library=support('図書・学習室',8,112,13,20,'service',16,112);for(let
 const laundry=support('洗濯場',152,67,13,26,'service',144,67);for(let z of [59,65,71,77])prop(154,z,3,2,1.4,'washer');
 const boiler=support('ボイラー・配電室',152,101,13,26,'service',144,101);for(let z of [94,101,108])prop(154,z,3,3,2.1,'boiler');prop(148,110,1,3,1.9,'switch');
 // Two exercise courts, with controlled entrances from perimeter circulation.
-const yardWest=room('西運動場',39,33,28,13,'yard',0,true);connect(39,24,3,8,ring);const yardEast=room('東運動場',121,33,28,13,'yard',0,true);connect(121,24,3,8,ring);
+const yardWest=room('西運動場',39,33,28,13,'yard',0,true);connect(39,24,3,8,ring);prop(33,27.6,2.2,.7,.5,'bench');const yardEast=room('東運動場',121,33,28,13,'yard',0,true);connect(121,24,3,8,ring);
 }
 for(let z of [37,64,94,117]){light(18,z);light(142,z)}for(let z of [112,124,137,149,159])light(80,z);
 // Only paired stairwells connect the two independent collision grids.

@@ -1,13 +1,14 @@
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PrisonContent=factory()})(typeof window!=='undefined'?window:globalThis,function(){
 'use strict';
-const keyLocations=[{location:'hospital',x:40,z:15.5,y:.16},{location:'west-yard',x:39,z:33,y:.08},{location:'kitchen',x:11,z:55.5,y:.16}];
+/* The security key rests on furniture (desk, bench, stove), never on the bare floor: floor items fall below the view at pickup range. */
+const keyLocations=[{location:'hospital',x:44.6,z:15.1,y:.91},{location:'west-yard',x:33.4,z:27.7,y:.58},{location:'kitchen',x:8.6,z:58,y:.91}];
 const mapLocations=[{location:'chapel',x:125,z:16.8,y:.08},{location:'east-yard',x:121,z:33,y:.08},{location:'workshop',x:80,z:17.6,y:.08}];
 const entries=[
 {id:'prison-map',type:'map',floor:'1F',x:125,z:16.8,y:.08,title:'刑務所の配置図',text:'折り畳まれた刑務所の配置図。'},
 {id:'inspection-order',type:'document',floor:'1F',x:61,z:142.5,y:.91,title:'設備点検票',text:'本日の作業：ボイラー・配電室の分電盤修理。\n停電中、区画間の保安格子は開放しておくこと。通電すると格子は自動閉鎖する。\n\n点検後は正門から退出すること。'},
-{id:'lost-key-note',type:'document',floor:'1F',x:90.7,z:142.5,y:.91,title:'前回点検者の置き手紙',text:'保安区画の鍵を落としました。\n診療室を点検して、西運動場を通り、厨房へ寄った日のことです。この3か所のどこかだと思います。\n\n中央監視所の管理鍵は保管庫へ戻しました。あそこの電気錠は停電中には開きません。\n前回設備点検担当'},
+{id:'lost-key-note',type:'document',floor:'1F',x:90.7,z:142.5,y:.91,title:'前回点検者の置き手紙',text:'保安区画の鍵を落としました。\n診療室の机で記録を書き、西運動場のベンチで一服して、厨房のコンロの上に荷物を広げた日のことです。この3か所のどこかに置き忘れたのだと思います。\n\n中央監視所の管理鍵は保管庫へ戻しました。あそこの電気錠は停電中には開きません。\n前回設備点検担当'},
 {id:'security-rule',type:'document',floor:'1F',x:89.3,z:142.5,y:.91,title:'正門保安設備の運用規程',text:'正門の解錠承認は中央監視所で行う。\nB1の独房・各棟格子・地下入口の閉鎖確認が必要。地下入口は階段側から閉鎖すること。再開放すると承認は失効する。\n\n1Fの通路格子は閉鎖確認の対象外。帰還時は区画間の2枚を一枚ずつ開閉して通過すること。'},
-{id:'security-key',type:'key',floor:'1F',x:40,z:15.5,y:.16,title:'保安区画の鍵',text:'保安区画用の古い鍵。'},
+{id:'security-key',type:'key',floor:'1F',x:44.6,z:15.1,y:.91,title:'保安区画の鍵',text:'保安区画用の古い鍵。'},
 {id:'monitor-key',type:'key',floor:'1F',x:90,z:132.5,y:.91,title:'中央監視所の管理鍵',text:'中央監視所の名札が付いた鍵。'}
 ];
 
