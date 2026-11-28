@@ -1,0 +1,17 @@
+/* Exact oriented rectangles and their union boundary. Raster cells are navigation data only. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PrisonGeometry=factory()})(typeof window!=='undefined'?window:globalThis,function(){
+'use strict';
+function prepare(r){let c=Math.cos(r.angle),s=Math.sin(r.angle),ex=Math.abs(c)*r.w/2+Math.abs(s)*r.d/2,ez=Math.abs(s)*r.w/2+Math.abs(c)*r.d/2;return{...r,c,s,minX:r.x-ex,maxX:r.x+ex,minZ:r.z-ez,maxZ:r.z+ez}}
+function contains(r,x,z,epsilon=1e-8){let dx=x-r.x,dz=z-r.z;return Math.abs(dx*r.c+dz*r.s)<=r.w/2+epsilon&&Math.abs(-dx*r.s+dz*r.c)<=r.d/2+epsilon}
+function corners(r){return[[-r.w/2,-r.d/2],[r.w/2,-r.d/2],[r.w/2,r.d/2],[-r.w/2,r.d/2]].map(([x,z])=>({x:r.x+x*r.c-z*r.s,z:r.z+x*r.s+z*r.c}))}
+function interval(r,x,z,dx,dz,min=0,max=1){let px=(x-r.x)*r.c+(z-r.z)*r.s,pz=-(x-r.x)*r.s+(z-r.z)*r.c,vx=dx*r.c+dz*r.s,vz=-dx*r.s+dz*r.c;for(let [p,v,half]of [[px,vx,r.w/2],[pz,vz,r.d/2]]){if(Math.abs(v)<1e-10){if(Math.abs(p)>half)return null;continue}let a=(-half-p)/v,b=(half-p)/v;if(a>b)[a,b]=[b,a];min=Math.max(min,a);max=Math.min(max,b);if(max<min)return null}return[min,max]}
+function build(source){let operations=source.map(prepare),floors=operations.filter(r=>r.value===0),walls=[],bins=new Map();for(let r of operations)for(let j=Math.floor(r.minZ/8);j<=Math.floor(r.maxZ/8);j++)for(let i=Math.floor(r.minX/8);i<=Math.floor(r.maxX/8);i++){let key=i+','+j;if(!bins.has(key))bins.set(key,[]);bins.get(key).push(r)}
+function raw(x,z){let list=bins.get(Math.floor(x/8)+','+Math.floor(z/8))||[];for(let i=list.length-1;i>=0;i--)if(contains(list[i],x,z))return list[i].value;return 1}
+function zone(x,z){let list=bins.get(Math.floor(x/8)+','+Math.floor(z/8))||[];for(let i=list.length-1;i>=0;i--)if(list[i].id&&contains(list[i],x,z))return list[i].id;return 0}
+for(let r of floors){let polygon=corners(r);for(let i=0;i<4;i++){let a=polygon[i],b=polygon[(i+1)%4],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz),outX=dz/len,outZ=-dx/len,cover=[];for(let other of floors){if(other===r)continue;let cut=interval(other,a.x+outX*.0001,a.z+outZ*.0001,dx,dz);if(cut&&cut[1]-cut[0]>1e-8)cover.push(cut)}cover.sort((a,b)=>a[0]-b[0]);let cursor=0;function emit(t0,t1){if((t1-t0)*len<.001)return;let x1=a.x+dx*t0,z1=a.z+dz*t0,x2=a.x+dx*t1,z2=a.z+dz*t1;walls.push({x1,z1,x2,z2,dx:x2-x1,dz:z2-z1,nx:-outX,nz:-outZ,length:(t1-t0)*len,id:r.id})}for(let [start,end]of cover){if(start>cursor)emit(cursor,start);cursor=Math.max(cursor,end)}if(cursor<1)emit(cursor,1)}}
+const barriers=operations.filter(r=>r.value===2||r.value>=10);
+function rayCast(x,z,dx,dz,max=42,gates=[]){let best=null,limit=max;for(let wall of walls){let det=dx*wall.dz-dz*wall.dx;if(Math.abs(det)<1e-9)continue;let px=wall.x1-x,pz=wall.z1-z,t=(px*wall.dz-pz*wall.dx)/det,u=(px*dz-pz*dx)/det;if(t>.0001&&t<limit&&u>=-1e-8&&u<=1+1e-8){limit=t;best={distance:t,coord:u*wall.length,nx:wall.nx,nz:wall.nz,value:1}}}for(let b of barriers){if(b.value>=10&&gates[b.value-10]?.progress>=.7)continue;let range=interval(b,x,z,dx,dz,.0001,limit);if(!range)continue;let t=range[0]+.00005,xx=x+dx*t,zz=z+dz*t;if(raw(xx,zz)!==b.value)continue;let along=b.value===2?(-(xx-b.x)*b.s+(zz-b.z)*b.c):((xx-b.x)*b.c+(zz-b.z)*b.s);if(((along%.23)+.23)%.23>.05)continue;limit=t;best={distance:t,coord:along,nx:b.c,nz:b.s,value:b.value}}return best}
+return{operations,floors,walls,raw,zone,corners,contains,rayCast};
+}
+return{prepare,contains,corners,interval,build};
+});

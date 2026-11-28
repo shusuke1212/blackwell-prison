@@ -1,0 +1,4 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),{Exertion}=require('../dist/exertion.js');
+function tick(e,n,run=false,moving=false,requested=run){for(let i=0;i<n*20;i++)e.update(.05,run&&e.canSprint(),moving,requested)}
+test('nine seconds of actual sprinting exhausts stamina, but a blocked attempt does not',()=>{let e=new Exertion();tick(e,3,true,false);assert.equal(e.stamina,9);tick(e,8.9,true,true);assert(e.canSprint());tick(e,.2,true,true);assert(e.exhausted);tick(e,7,false,true,true);assert(!e.canSprint());e.update(.05,false,true,false);assert(e.canSprint())});
+test('standing recovers faster than walking and fatigue persists after running',()=>{let a=new Exertion(),b=new Exertion();tick(a,6,true,true);tick(b,6,true,true);tick(a,2);tick(b,2,false,true);assert(a.stamina>b.stamina);assert(a.fatigue>0&&a.fatigue<b.fatigue);tick(a,16);assert.equal(a.intensity,0);assert.equal(a.stamina,9);a.reset();assert(a.canSprint())});
