@@ -10,8 +10,9 @@ gates:Object.fromEntries(world.floorIds.map(id=>[id,world.getFloor(id).gates.map
 stats:{time:stats.time||0,captures:stats.captures||0,hides:stats.hides||0}}}
 function valid(data,world){if(!data||data.version!==VERSION||!data.player||!world.getFloor(data.player.floor))return false;if(![data.player.x,data.player.z,data.player.yaw].every(Number.isFinite))return false;return world.floorIds.every(id=>Array.isArray(data.gates?.[id])&&data.gates[id].length===world.getFloor(id).gates.length)}
 /* Call after the world, floors and journal have been reset to a fresh run. Returns the restored player position. */
-function apply(data,world,journal){if(!valid(data,world))return null;
-let j=data.journal||{};for(let [field,id] of [['keyLocation','security-key'],['mapLocation','prison-map']])if(j[field]&&Number.isFinite(j[field].x)&&Number.isFinite(j[field].z)){journal[field]={...j[field]};Object.assign(journal.entry(id),journal[field])}
+/* catalog (PrisonContent) re-maps a saved spot by its location name, so moved spots apply to older saves. */
+function apply(data,world,journal,catalog=null){if(!valid(data,world))return null;
+let j=data.journal||{};for(let [field,id,list] of [['keyLocation','security-key',catalog?.keyLocations],['mapLocation','prison-map',catalog?.mapLocations]])if(j[field]&&Number.isFinite(j[field].x)&&Number.isFinite(j[field].z)){let current=list?.find(l=>l.location===j[field].location);journal[field]={...(current||j[field])};Object.assign(journal.entry(id),journal[field])}
 for(let field of ['items','documents','flags','used'])journal[field]=new Set((j[field]||[]).filter(x=>typeof x==='string'));
 if(data.powered)world.restorePower();
 for(let id of world.floorIds)world.getFloor(id).gates.forEach((g,i)=>{let s=data.gates[id][i];g.open=s.open;g.progress=s.open?1:0;g.latched=s.latched;g.unlocked=s.unlocked;g.securitySealed=s.securitySealed;g.initialOpen=s.initialOpen});
