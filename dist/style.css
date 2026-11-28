@@ -55,3 +55,26 @@ body.input-mouse #mobile{display:none!important}body.input-touch.playing #mobile
 
 /* Developer workbench: preview stays separate from the scrollable controls. */
 #sceneryWorkshop{position:absolute;inset:18px max(18px,calc((100vw - 1100px)/2));z-index:44;display:flex;flex-direction:column;gap:16px;min-height:0;padding:22px;background:#101b18fc;border:1px solid #717d6177;box-shadow:0 0 0 200vw #050b08df;touch-action:pan-y}#sceneryWorkshop[hidden]{display:none}#sceneryWorkshop>.mapHeader,#sceneryWorkshop .workshopBottom{flex-shrink:0}.workshopBody{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;flex:1;min-height:0}.workshopView{min-height:0;display:flex;flex-direction:column;gap:12px}.workshopView>label{display:flex;align-items:center;gap:12px;flex-shrink:0}.sceneryViewport{position:relative;flex:1;min-height:100px;border:1px solid #53614c;background:#080f0c}.sceneryViewport canvas{position:absolute;width:100%;height:100%;inset:0}.sceneryCamera{display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex-shrink:0}.sceneryCamera label{display:flex;align-items:center;gap:6px;font-size:14px}.sceneryCamera input[type="range"]{width:100px}#workshopRenderMode{font-size:12px;color:#9bab94}.workshopSettings{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:2px 8px 8px 2px;overscroll-behavior:contain}.workshopSettings>label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;font-size:16px}.workshopSettings input[type="range"]{width:100%}.workshopSettings select{width:100%}#sceneryWorkshop select{padding:10px 28px 10px 12px;background:#24352a;color:#e1e8d4;border:1px solid #82966b75;min-height:44px;font:16px sans-serif;max-width:100%}#materialColor{width:88px;height:44px;border:1px solid #7f906e;padding:3px;background:#17251d}#sceneryWorkshop input{accent-color:#becd95}#sceneryWorkshop button{font:16px sans-serif;min-height:44px}.workshopHint{margin:0;font-size:14px;line-height:1.7;color:#a8b59e}.sceneryFiles{display:flex;gap:10px;flex-wrap:wrap}.sceneryFiles button{flex:1}.workshopBottom{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid #84977344;padding-top:12px}#workshopNotice{margin:0;font-size:14px;line-height:1.6;color:#c2ceaf}#saveScenery{background:#b5c292;color:#15231b;min-width:210px}body.workshop-open #mobile,body.workshop-open #prompt,body.workshop-open #crosshair,body.workshop-open #overlay,body.workshop-open #devPanel,body.workshop-open #toast{display:none!important}#sceneryWorkshop :focus-visible{outline:2px solid #d7dfb6;outline-offset:2px}@media(max-width:650px) and (orientation:portrait){#sceneryWorkshop{inset:8px;padding:14px}.workshopBody{grid-template-columns:1fr;grid-template-rows:minmax(180px,1fr) minmax(120px,1fr);gap:12px}.workshopSettings{gap:12px}.workshopBottom{align-items:stretch;flex-direction:column;gap:8px}}@media(orientation:landscape) and (max-height:600px){#sceneryWorkshop{inset:6px;padding:12px;gap:10px}.workshopBody{grid-template-columns:minmax(0,1fr) 260px;gap:16px}.workshopView{gap:6px}#sceneryWorkshop .mapHeader h2{font-size:20px;margin:0}#sceneryWorkshop .mapHeader small{display:none}.workshopSettings{gap:12px}.workshopBottom{padding-top:8px}#workshopRenderMode{display:none}.sceneryCamera{gap:8px}.sceneryCamera input[type="range"]{width:80px}}
+
+/* Hiding view */
+#hideView{position:fixed;inset:0;z-index:3;pointer-events:none}
+#hideView[hidden]{display:none}
+body.hiding-locker #hideView{background:radial-gradient(ellipse at 50% 50%,transparent 0 22%,#030504f0 46%),repeating-linear-gradient(180deg,#050706 0 34px,transparent 34px 46px)}
+body.hiding-bed #hideView{background:linear-gradient(180deg,#040605 0 38%,#0b0d0bd8 46%,transparent 58%),radial-gradient(ellipse at 50% 80%,transparent 0 35%,#020302e6 75%)}
+body.hiding .grain{opacity:.5}
+#saveStatus{color:#a9c79a}
+/* Title continue */
+.intro .continue{display:block;margin:12px 0 0}
+#caught #retrySave{margin:30px auto 0}
+#caught #retrySave:not([hidden])+#retry{margin-top:12px;background:transparent}
+/* Ending */
+#escaped p{white-space:pre-line}
+#endingStats{display:grid;grid-template-columns:auto auto;gap:6px 22px;margin:22px auto;max-width:420px;text-align:left;font-size:14px;color:#c9cfba}
+#endingStats dt{color:#8f9a85;letter-spacing:1px}
+#endingStats dd{margin:0;text-align:right}
+#endingHint{font-size:13px!important;color:#c7a86b!important}
+#endingHint[hidden]{display:none}
+#escaped button{margin-top:10px}
+/* Title overlay: centre when it fits, scroll from the top when it does not (was clipped at ~720px tall) */
+#overlay{overflow-y:auto}
+#overlay>.intro{margin-block:auto}

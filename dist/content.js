@@ -28,5 +28,9 @@ use(id){if(!this.has(id))return false;this.used.add(id);this.flags.add('used:'+i
 visible(floor){return this.entries.filter(e=>e.floor===floor&&!(e.type!=='document'&&this.has(e.id)))}
 nearby(w,p){return this.visible(p.floor).filter(e=>{let dx=e.x-p.x,dz=e.z-p.z,d=Math.hypot(dx,dz);return d<=2.15&&d>.05&&(dx*Math.sin(p.yaw)+dz*Math.cos(p.yaw))/d>.4&&w.wallsBetween(p,e)===0}).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0]||null}
 }
-return{entries,keyLocations,mapLocations,patrols,Journal};
+/* Escape endings. All documents read selects the archive ending; otherwise the plain escape. */
+const endings={archive:{id:'archive',number:1,title:'記録を持ち出す',text:'点検票、置き手紙、運用規程。\n鞄の中の紙の束が、来た時よりも重い。'},escape:{id:'escape',number:2,title:'脱出',text:'背後で、重い鉄格子の音がした。',hint:'まだ読んでいない資料が残っている。'}};
+function endingFor(journal){let docs=entries.filter(e=>e.type==='document');return docs.every(d=>journal.documents.has(d.id))?endings.archive:endings.escape}
+function documentTotal(){return entries.filter(e=>e.type==='document').length}
+return{entries,keyLocations,mapLocations,patrols,Journal,endings,endingFor,documentTotal};
 });
