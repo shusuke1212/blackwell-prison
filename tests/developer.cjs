@@ -93,11 +93,12 @@ test('Ctrl alone does not engage sprint while walking',()=>{
  keys.ControlLeft=true;a.frame(132);assert(Math.abs(next-p.z-walk)<.00001)
 });
 
-test('B1 shows numbered cells and wing labels on the player map',()=>{
+test('B1 labels each wing once without individual cell numbers',()=>{
  const a=app();a.selectMapFloor('B1');a.mapDraws.length=0;a.drawMap();
  const names=a.mapDraws.map(d=>d.text).filter(Boolean);
- assert.equal(names.filter(n=>/^\d{2}[LR]$/.test(n)).length,70);
- assert(names.includes('A棟 独房'));assert.match(a.nodes.get('mapPosition').textContent,/独房/)
+ assert(!names.some(n=>/\d{2}[LR]$/.test(n)));
+ for(const wing of 'ABCDEFG')assert.equal(names.filter(n=>n===wing+'棟独房').length,1);
+ assert(!a.nodes.get('mapPosition').textContent.includes('番号枠'))
 });
 test('gate key use is announced once, then the switch closes the gate',()=>{
  const a=app();a.devToggle();a.start();a.teleport(80,114,'1F');
