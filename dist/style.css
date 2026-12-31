@@ -78,3 +78,11 @@ body.hiding .grain{opacity:.5}
 /* Title overlay: centre when it fits, scroll from the top when it does not (was clipped at ~720px tall) */
 #overlay{overflow-y:auto}
 #overlay>.intro{margin-block:auto}
+
+/* Keep controls available from the menu after the opening hint. */
+body.playing footer {animation: fadeControls 1s 9s both}
+@keyframes fadeControls {from{opacity:1}to{opacity:0}}
+#perf {display:none}
+body.playing .brand {opacity:.42}
+body.playing .brand:hover,body.playing .brand:focus {opacity:1}
+#interactBtn {max-width:64vw;white-space:normal;line-height:1.45}
